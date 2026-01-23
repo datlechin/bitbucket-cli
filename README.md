@@ -92,7 +92,7 @@ Download pre-built binaries from the [Releases](https://github.com/datlechin/bit
 
 ### 1. Authenticate
 
-**Option A: Browser-based authentication (Recommended)** 🌐
+**Option A: Browser-based authentication (Recommended)**
 
 ```bash
 # Simply run - OAuth credentials are built-in!
@@ -101,7 +101,7 @@ bb auth login --with-web
 
 Your browser will open automatically. Click "Grant access" and you're done!
 
-**Option B: API Token (Also Easy)** 🔑
+**Option B: API Token (Also Easy)**
 
 ```bash
 bb auth login --with-api-token
@@ -140,7 +140,7 @@ bb pipeline list
 
 Bitbucket CLI supports multiple authentication methods:
 
-### 1. OAuth 2.0 (Browser-based) 🌐
+### 1. OAuth 2.0 (Browser-based)
 
 **Like GitHub CLI** - authenticate via your web browser. **No setup required!**
 
@@ -152,7 +152,7 @@ bb auth login --with-web
 
 That's it! The CLI has built-in OAuth credentials. Your browser opens, you click "Grant access", and you're authenticated.
 
-### 2. API Token (Recommended) ✅
+### 2. API Token (Recommended)
 
 Most secure and easy to set up.
 
