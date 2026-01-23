@@ -70,23 +70,55 @@ impl Context {
         workspace: Option<&str>,
         repo: Option<&str>,
     ) -> Result<(String, String)> {
-        // If both provided, use them
+        // Priority order:
+        // 1. Explicit arguments (workspace/repo flags)
+        // 2. Config defaults (default_workspace/default_repository)
+        // 3. Git remote detection (fallback)
+        
+        // If both explicitly provided, use them
         if let (Some(ws), Some(r)) = (workspace, repo) {
             return Ok((ws.to_string(), r.to_string()));
         }
 
-        // Try from git remote first
-        if let Ok((ws, r)) = crate::utils::get_repo_from_remote() {
-            return Ok((
-                workspace.map(String::from).unwrap_or(ws),
-                repo.map(String::from).unwrap_or(r),
-            ));
+        // Try config defaults first
+        let config_ws = self.config.default_workspace.as_deref();
+        let config_repo = self.config.default_repository.as_deref();
+        
+        // Determine final workspace
+        let final_workspace = workspace
+            .or(config_ws)
+            .map(String::from);
+        
+        // Determine final repo
+        let final_repo = repo
+            .or(config_repo)
+            .map(String::from);
+        
+        // If we have both from config/args, return them
+        if let (Some(ws), Some(r)) = (&final_workspace, &final_repo) {
+            return Ok((ws.clone(), r.clone()));
         }
-
-        // Fall back to config
-        let ws = self.resolve_workspace(workspace)?;
-        let r = self.resolve_repo(repo)?;
-        Ok((ws, r))
+        
+        // Try to fill in missing values from git remote
+        if let Ok((git_ws, git_r)) = crate::utils::get_repo_from_remote() {
+            let ws = final_workspace.unwrap_or(git_ws);
+            let r = final_repo.unwrap_or(git_r);
+            return Ok((ws, r));
+        }
+        
+        // If still missing values, bail with helpful error
+        if final_workspace.is_none() {
+            anyhow::bail!(
+                "Workspace not specified. Use --workspace, set default_workspace in config, or run from a git repo."
+            );
+        }
+        if final_repo.is_none() {
+            anyhow::bail!(
+                "Repository not specified. Use --repo, set default_repository in config, or run from a git repo."
+            );
+        }
+        
+        Ok((final_workspace.unwrap(), final_repo.unwrap()))
     }
 }
 
