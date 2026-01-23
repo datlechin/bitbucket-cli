@@ -1065,42 +1065,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## Quick Reference
-
-### Most Common Commands
-
-```bash
-# Authentication
-bb auth login --with-web
-bb auth status
-
-# Repositories
-bb repo list
-bb repo view <name>
-bb repo clone <name>
-
-# Pull Requests
-bb pr list
-bb pr view <id>
-bb pr create
-bb pr merge <id>
-
-# Issues
-bb issue list
-bb issue view <id>
-bb issue create
-
-# Pipelines
-bb pipeline list
-bb pipeline view <uuid>
-
-# Configuration
-bb config show
-bb config set default_workspace <workspace>
-```
-
----
-
 **Happy coding!**
 
 For more information, visit [https://github.com/datlechin/bitbucket-cli](https://github.com/datlechin/bitbucket-cli)
