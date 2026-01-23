@@ -452,7 +452,6 @@ bb config reset
 ## Links
 
 - [Full Documentation](README.md)
-- [OAuth Setup](OAUTH_SETUP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 

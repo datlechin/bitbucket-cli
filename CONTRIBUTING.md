@@ -127,7 +127,6 @@ bitbucket-cli/
 │   └── lib.rs            # Library exports
 ├── Cargo.toml            # Dependencies and metadata
 ├── README.md             # Main documentation
-├── OAUTH_SETUP.md        # OAuth setup guide
 ├── CONTRIBUTING.md       # This file
 └── LICENSE               # MIT license
 ```

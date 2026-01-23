@@ -913,7 +913,6 @@ bitbucket-cli/
 │   └── main.rs         # Entry point
 ├── Cargo.toml
 ├── README.md
-└── OAUTH_SETUP.md
 ```
 
 ### Technologies
