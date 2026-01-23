@@ -4,8 +4,6 @@ A comprehensive command-line interface for Bitbucket Cloud, inspired by GitHub C
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
----
-
 ## Table of Contents
 
 - [Features](#features)
@@ -29,8 +27,6 @@ A comprehensive command-line interface for Bitbucket Cloud, inspired by GitHub C
 - [Development](#development)
 - [Contributing](#contributing)
 - [License](#license)
-
----
 
 ## Features
 
@@ -58,8 +54,6 @@ A comprehensive command-line interface for Bitbucket Cloud, inspired by GitHub C
 - File/source browsing
 - And much more!
 
----
-
 ## Installation
 
 ### From Source (Recommended)
@@ -85,8 +79,6 @@ cargo install bitbucket-cli
 ### Binary Releases
 
 Download pre-built binaries from the [Releases](https://github.com/datlechin/bitbucket-cli/releases) page.
-
----
 
 ## Quick Start
 
@@ -133,8 +125,6 @@ bb pr list
 # Check pipeline status
 bb pipeline list
 ```
-
----
 
 ## Authentication
 
@@ -198,8 +188,6 @@ bb auth refresh
 # Logout
 bb auth logout
 ```
-
----
 
 ## Commands
 
@@ -282,8 +270,6 @@ bb repo delete myrepo
 # Force delete (no confirmation)
 bb repo delete myrepo --yes
 ```
-
----
 
 ### Pull Requests
 
@@ -393,8 +379,6 @@ bb pr diff 123
 bb pr diff 123 --file src/main.rs
 ```
 
----
-
 ### Issues
 
 #### List Issues
@@ -477,8 +461,6 @@ bb issue close 42
 bb issue reopen 42
 ```
 
----
-
 ### Pipelines
 
 #### List Pipelines
@@ -530,8 +512,6 @@ bb pipeline run --branch main --pipeline custom-pipeline.yml
 ```bash
 bb pipeline stop {uuid}
 ```
-
----
 
 ### Branches & Commits
 
@@ -597,8 +577,6 @@ bb commit view abc123 --with-diff
 bb commit view abc123 --file src/main.rs
 ```
 
----
-
 ### Workspaces & Projects
 
 #### List Workspaces
@@ -620,8 +598,6 @@ bb project list -W myworkspace
 # View project details
 bb project view PROJ -W myworkspace
 ```
-
----
 
 ### Webhooks
 
@@ -655,8 +631,6 @@ bb webhook create -R myrepo \
 ```bash
 bb webhook delete {uuid} -R myrepo
 ```
-
----
 
 ### Configuration
 
@@ -710,8 +684,6 @@ bb config reset
 bb config path
 ```
 
----
-
 ### Raw API Access
 
 For advanced users and AI agents.
@@ -730,8 +702,6 @@ bb api /user --header "X-Custom: value"
 # Paginated request
 bb api /repositories/{workspace} --paginate
 ```
-
----
 
 ## Configuration
 
@@ -764,8 +734,6 @@ Credentials are stored securely in your OS keychain:
 - **Windows**: Credential Manager
 - **Linux**: Secret Service (gnome-keyring, kwallet, etc.)
 
----
-
 ## Output Formats
 
 Bitbucket CLI supports multiple output formats:
@@ -792,8 +760,6 @@ bb repo list -o csv
 # Quiet - IDs only
 bb repo list -o quiet
 ```
-
----
 
 ## Environment Variables
 
@@ -826,8 +792,6 @@ export BITBUCKET_CLI_OAUTH_CLIENT_SECRET="client-secret"
 export BITBUCKET_WORKSPACE="myworkspace"
 export BITBUCKET_REPO="myrepo"
 ```
-
----
 
 ## Examples
 
@@ -917,8 +881,6 @@ bb repo list -o json | jq -r '.values[] | "\(.name): \(.links.clone[] | select(.
 bb pipeline list -o json | jq -r '.values[] | select(.state.result.name=="FAILED") | .uuid'
 ```
 
----
-
 ## Development
 
 ### Build from Source
@@ -963,8 +925,6 @@ bitbucket-cli/
 - **Serialization**: serde
 - **Credential Storage**: keyring
 
----
-
 ## Contributing
 
 We welcome contributions! Here's how to get started:
@@ -984,8 +944,6 @@ We welcome contributions! Here's how to get started:
 - Update documentation
 - Keep commits atomic and descriptive
 
----
-
 ## Roadmap
 
 - [ ] GitHub CLI-style aliases (`bb pr checkout`)
@@ -998,8 +956,6 @@ We welcome contributions! Here's how to get started:
 - [ ] SSH key management
 - [ ] GPG key support
 - [ ] Advanced git operations
-
----
 
 ## FAQ
 
@@ -1041,29 +997,21 @@ A: Rust provides:
 - Great CLI libraries
 - Single-binary distribution
 
----
-
 ## Support
 
 - [Documentation](https://github.com/datlechin/bitbucket-cli/wiki)
 - [Issue Tracker](https://github.com/datlechin/bitbucket-cli/issues)
 - [Discussions](https://github.com/datlechin/bitbucket-cli/discussions)
 
----
-
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
 
 ## Acknowledgments
 
 - Inspired by [GitHub CLI](https://cli.github.com/)
 - Built with ❤️ by the Bitbucket CLI community
 - Powered by [Bitbucket Cloud API](https://developer.atlassian.com/cloud/bitbucket/rest/)
-
----
 
 **Happy coding!**
 
