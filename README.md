@@ -1,6 +1,6 @@
 # Bitbucket CLI (bb)
 
-A comprehensive command-line interface for Bitbucket Cloud, inspired by GitHub CLI (`gh`), designed for developers and AI agents.
+A comprehensive command-line interface for Bitbucket Cloud, designed for developers and AI agents.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
